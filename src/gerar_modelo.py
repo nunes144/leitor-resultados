@@ -6,6 +6,7 @@ Lê:
   data/valuation_guide_3q26.xlsx      (planilha oficial, via src/leitor_guide.py)
   dados_manuais/dados_manuais.json    (o que a planilha oficial não traz, com fonte)
   premissas/premissas_embraer.json    (as suas hipóteses)
+  evidencias/evidencias.json          (fatos e notícias que embasam as premissas)
 Gera:
   outputs/modelo_embraer.xlsx
 
@@ -23,6 +24,7 @@ import leitor_guide as guide
 
 CAMINHO_MANUAIS = "dados_manuais/dados_manuais.json"
 CAMINHO_PREMISSAS = "premissas/premissas_embraer.json"
+CAMINHO_EVIDENCIAS = "evidencias/evidencias.json"
 CAMINHO_XLSX = "outputs/modelo_embraer.xlsx"
 NOME_FONTE = "Valuation Guide 3T26"
 
@@ -123,6 +125,8 @@ def aba_leiame(wb, avisos, manuais_pendentes):
         ("  Antes de gerar a planilha, o código confere: soma dos negócios = total; receita igual nas duas abas; soma dos EBITs = EBIT oficial.", fonte()),
         ("• Entregas de 2025: digitadas à mão (o Valuation Guide não traz o ano), com fonte, em dados_manuais/dados_manuais.json.", fonte()),
         ("• Premissas: as suas hipóteses, em premissas/premissas_embraer.json.", fonte()),
+        ("• Evidências: fatos e notícias que embasam cada premissa, em evidencias/evidencias.json (aba Evidencias).", fonte()),
+        ("  Na aba Premissas, as colunas 'Evidências' e 'Não conferidas' mostram quão embasada está cada premissa.", fonte()),
         ("", None),
         ("COMO O MODELO CALCULA", fonte(negrito=True)),
         ("  • Comercial e Executiva: receita = entregas × receita média por avião entregue.", fonte()),
@@ -223,14 +227,15 @@ def aba_serie(wb, periodos, serie):
 
 def aba_premissas(wb, premissas):
     p = wb.create_sheet("Premissas")
-    for col, larg in zip("ABCDEFG", [40, 10, 14, 15, 13, 15, 90]):
+    for col, larg in zip("ABCDEFGHIJ", [40, 10, 14, 15, 13, 15, 90, 12, 11, 13]):
         p.column_dimensions[col].width = larg
     p.append(["Premissas (cópia de premissas/premissas_embraer.json)"])
     p["A1"].font = fonte(negrito=True, tamanho=13)
     p.append(["Coluna C vale para 2026 nos três cenários. Colunas D a F valem para cada ano de 2027 a 2030."])
     p["A2"].font = fonte(italico=True, cor=CINZA)
     p.append([])
-    p.append(["Premissa", "Unidade", "2026E (todos)", "Pessimista 27–30", "Base 27–30", "Otimista 27–30", "Justificativa"])
+    p.append(["Premissa", "Unidade", "2026E (todos)", "Pessimista 27–30", "Base 27–30", "Otimista 27–30", "Justificativa",
+              "Chave", "Evidências", "Não conferidas"])
     for c in p[4]:
         c.font = fonte(negrito=True)
         c.fill = CABECALHO
@@ -239,7 +244,7 @@ def aba_premissas(wb, premissas):
     for secao in premissas["secoes"]:
         p.append([secao["nome"]])
         r = p.max_row
-        for col in range(1, 8):
+        for col in range(1, 11):
             p.cell(row=r, column=col).fill = SECAO
         p.cell(row=r, column=1).font = fonte(negrito=True)
         for item in secao["itens"]:
@@ -258,8 +263,78 @@ def aba_premissas(wb, premissas):
                     c.number_format = formatos[item["formato"]]
             p.cell(row=r, column=7).alignment = QUEBRA
             p.cell(row=r, column=7).font = fonte(tamanho=9)
+            # quantas evidências sustentam esta premissa (contadas na aba Evidencias)
+            p.cell(row=r, column=8, value=item["chave"]).font = fonte(cor=CINZA, tamanho=9)
+            p.cell(row=r, column=9, value=f"=COUNTIF(Evidencias!$D$5:$D$1000,H{r})")
+            p.cell(row=r, column=10, value=f'=COUNTIFS(Evidencias!$D$5:$D$1000,H{r},Evidencias!$M$5:$M$1000,"NÃO")')
+            for col in (9, 10):
+                p.cell(row=r, column=col).number_format = INT
+                p.cell(row=r, column=col).alignment = Alignment(horizontal="center")
     p.freeze_panes = "C5"
     return linha
+
+
+def chaves_de_premissas(premissas):
+    """{chave: 'Seção: rótulo'} para todas as premissas do JSON."""
+    return {item["chave"]: f"{secao['nome']}: {item['rotulo']}"
+            for secao in premissas["secoes"] for item in secao["itens"]}
+
+
+def validar_evidencias(dados, chaves):
+    """Confere cada evidência. Devolve (lista de evidências, lista de erros)."""
+    obrigatorios = ("id", "data", "tipo", "resumo", "premissa", "efeito", "cenario", "fonte_primaria", "conferido")
+    permitidos = {"tipo": {"fato", "opiniao"}, "efeito": {"sobe", "desce", "misto"},
+                  "cenario": {"pessimista", "base", "otimista", "todos"}}
+    lista = dados.get("evidencias", [])
+    erros, vistos = [], set()
+    for i, ev in enumerate(lista, start=1):
+        nome = ev.get("id", f"evidência nº {i}")
+        faltam = [c for c in obrigatorios if c not in ev]
+        if faltam:
+            erros.append(f"{nome}: faltam os campos {', '.join(faltam)}")
+            continue
+        if ev["id"] in vistos:
+            erros.append(f"{nome}: id repetido")
+        vistos.add(ev["id"])
+        if ev["premissa"] not in chaves:
+            erros.append(f"{nome}: a premissa '{ev['premissa']}' não existe em {CAMINHO_PREMISSAS}")
+        for campo, opcoes in permitidos.items():
+            if ev[campo] not in opcoes:
+                erros.append(f"{nome}: '{campo}' deve ser um destes: {', '.join(sorted(opcoes))}")
+        if not isinstance(ev["conferido"], bool):
+            erros.append(f"{nome}: 'conferido' deve ser true ou false (sem aspas)")
+    return lista, erros
+
+
+def aba_evidencias(wb, lista, chaves):
+    e = wb.create_sheet("Evidencias")
+    larguras = [6, 11, 8, 12, 34, 8, 11, 60, 50, 36, 7, 32, 10]
+    for i, larg in enumerate(larguras):
+        e.column_dimensions["ABCDEFGHIJKLM"[i]].width = larg
+    e.append(["Registro de evidências (cópia de evidencias/evidencias.json)"])
+    e["A1"].font = fonte(negrito=True, tamanho=13)
+    e.append(["Cada linha é um fato ou notícia ligado a UMA premissa. Amarelo = ainda não conferido no documento oficial."])
+    e["A2"].font = fonte(italico=True, cor=CINZA)
+    e.append([])
+    e.append(["ID", "Data", "Tipo", "Chave", "Premissa", "Efeito", "Cenário", "Resumo", "Por que importa",
+              "Fonte primária", "Página", "Fonte secundária", "Conferido"])
+    for c in e[4]:
+        c.font = fonte(negrito=True)
+        c.fill = CABECALHO
+    setas = {"sobe": "↑ sobe", "desce": "↓ desce", "misto": "↕ misto"}
+    for ev in lista:
+        e.append([ev["id"], ev["data"], ev["tipo"], ev["premissa"], chaves.get(ev["premissa"], "?"),
+                  setas[ev["efeito"]], ev["cenario"], ev["resumo"], ev.get("por_que_importa", ""),
+                  ev["fonte_primaria"], ev.get("pagina"), ev.get("fonte_secundaria") or "",
+                  "SIM" if ev["conferido"] else "NÃO"])
+        r = e.max_row
+        for col in range(1, 14):
+            e.cell(row=r, column=col).alignment = QUEBRA
+            e.cell(row=r, column=col).font = fonte(tamanho=9)
+        if not ev["conferido"]:
+            e.cell(row=r, column=13).fill = AMARELO
+            e.cell(row=r, column=1).fill = AMARELO
+    e.freeze_panes = "B5"
 
 
 def aba_modelo(wb, H, P):
@@ -573,6 +648,14 @@ def main():
     periodos, serie = ler_serie(wb_fonte)
     manuais = {k: v for k, v in carregar_json(CAMINHO_MANUAIS).items() if not k.startswith("_")}
     premissas = carregar_json(CAMINHO_PREMISSAS)
+    chaves = chaves_de_premissas(premissas)
+    evidencias, erros = validar_evidencias(
+        carregar_json(CAMINHO_EVIDENCIAS) if os.path.exists(CAMINHO_EVIDENCIAS) else {}, chaves)
+    if erros:
+        print("Há problemas no arquivo de evidências. A planilha NÃO foi gerada:")
+        for e in erros:
+            print("  -", e)
+        sys.exit(1)
     pendentes = [f"{k}: {v['valor']} ({v['fonte']})" for k, v in manuais.items() if not v.get("conferido_no_pdf")]
 
     wb = Workbook()
@@ -582,7 +665,9 @@ def main():
     P = aba_premissas(wb, premissas)
     L = aba_modelo(wb, H, P)
     aba_resumo(wb, H, P, L, S, scol)
-    wb._sheets = [wb["Leia-me"], wb["Resumo"], wb["Premissas"], wb["Modelo"], wb["Historico"], wb["Serie"]]
+    aba_evidencias(wb, evidencias, chaves)
+    wb._sheets = [wb["Leia-me"], wb["Resumo"], wb["Premissas"], wb["Evidencias"], wb["Modelo"],
+                  wb["Historico"], wb["Serie"]]
     wb.active = 0
 
     try:
@@ -594,6 +679,14 @@ def main():
     print(f"Dados lidos do {NOME_FONTE}: {len(dados)}  |  série histórica: {len(periodos)} períodos x 4 negócios")
     if guide.AVISOS:
         print(f"Avisos sobre a fonte: {len(guide.AVISOS)} (listados na aba Leia-me)")
+    nao_conferidas = [ev["id"] for ev in evidencias if not ev["conferido"]]
+    usadas = {ev["premissa"] for ev in evidencias}
+    sem_evidencia = [rotulo for chave, rotulo in chaves.items() if chave not in usadas]
+    print(f"\nEvidências: {len(evidencias)} registradas, {len(nao_conferidas)} ainda não conferidas"
+          + (f" ({', '.join(nao_conferidas)})" if nao_conferidas else ""))
+    print(f"Premissas sem nenhuma evidência: {len(sem_evidencia)} de {len(chaves)}")
+    for rotulo in sem_evidencia:
+        print("  -", rotulo)
     if pendentes:
         print("Dados manuais ainda não conferidos no PDF:")
         for p in pendentes:
