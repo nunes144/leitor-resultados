@@ -1,0 +1,15 @@
+{
+  "_leia_me": "Números que o Valuation Guide NÃO traz e que foram digitados à mão, sempre com fonte. Na etapa 5, a IA vai extrair estes números dos releases em PDF e o código vai comparar.",
+  "entregas_comercial_2025": {
+    "valor": 78,
+    "unidade": "aviões",
+    "fonte": "Embraer, Release de Entregas e Backlog do 4T25, página 3, tabela por unidade de negócios (coluna 2025)",
+    "conferido_no_pdf": true
+  },
+  "entregas_executiva_2025": {
+    "valor": 155,
+    "unidade": "aviões",
+    "fonte": "Embraer, Release de Entregas e Backlog do 4T25, página 3, tabela por unidade de negócios (coluna 2025)",
+    "conferido_no_pdf": true
+  }
+}
