@@ -12,7 +12,7 @@
       "por_que_importa": "As tarifas pesam sobretudo na Executiva. Se voltarem, a margem desse negócio perde a melhora que veio do fim delas.",
       "fonte_primaria": "Embraer, earnings release 4T25 (inglês)",
       "pagina": 3,
-      "fonte_secundaria": "Invezz (06/03/2026). Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Invezz (06/03/2026). Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -26,7 +26,7 @@
       "por_que_importa": "Dos 3,9 pontos de melhora, 2,6 vêm só do fim das tarifas (12,1% -> 14,7%); a melhora de preço e mix foi de 1,3 ponto. Se as tarifas voltarem, a margem perde cerca de 2,6 pontos.",
       "fonte_primaria": "Embraer, release de resultados 3T26 (português)",
       "pagina": 6,
-      "fonte_secundaria": "DGABC / Estadão Conteúdo (10/11/2026). Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "DGABC / Estadão Conteúdo (10/11/2026). Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -40,7 +40,7 @@
       "por_que_importa": "Volume tende a durar; mix de clientes e estágio dos projetos são, por natureza, oscilantes.",
       "fonte_primaria": "Embraer, release de resultados 3T26 (português)",
       "pagina": 6,
-      "fonte_secundaria": "Zacks (10/11/2026). Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Zacks (10/11/2026). Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -68,7 +68,7 @@
       "por_que_importa": "O efeito das tarifas foi pequeno (0,5 ponto); a maior parte da melhora (2,9 pontos) veio de alavancagem operacional, que tende a durar enquanto o volume crescer.",
       "fonte_primaria": "Embraer, release de resultados 3T26 (português)",
       "pagina": 7,
-      "fonte_secundaria": "Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -82,7 +82,7 @@
       "por_que_importa": "A melhora não veio da operação (margem bruta estável), e sim de compensação de fornecedores, que tende a não se repetir. Não justifica projetar margem maior.",
       "fonte_primaria": "Embraer, release de resultados 3T26 (português)",
       "pagina": 6,
-      "fonte_secundaria": "Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -96,7 +96,7 @@
       "por_que_importa": "Mostra o risco de clientes em dificuldade financeira cancelarem ou reduzirem pedidos já contados na carteira.",
       "fonte_primaria": "Embraer, Release de Entregas e Backlog 4T25",
       "pagina": 4,
-      "fonte_secundaria": "Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -110,7 +110,7 @@
       "por_que_importa": "Pedidos prováveis que ainda não aparecem na carteira; se forem assinados, sustentam crescimento além da carteira atual.",
       "fonte_primaria": "Embraer, Release de Entregas e Backlog 4T25",
       "pagina": 7,
-      "fonte_secundaria": "Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -124,7 +124,7 @@
       "por_que_importa": "A empresa está ampliando a capacidade de produção, o que indica que espera entregar mais jatos executivos nos próximos anos.",
       "fonte_primaria": "Embraer, release de resultados 3T26 (português)",
       "pagina": 9,
-      "fonte_secundaria": "Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -138,7 +138,7 @@
       "por_que_importa": "Capacidade nova contratada indica crescimento de receita de Serviços nos próximos anos.",
       "fonte_primaria": "Embraer, release de resultados 3T26 (português)",
       "pagina": 9,
-      "fonte_secundaria": "Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -152,7 +152,7 @@
       "por_que_importa": "A própria empresa reconheceu que um trimestre de margem muito alta na Defesa foi inflado por eventos que não se repetem. Margens altas na Defesa já foram temporárias antes.",
       "fonte_primaria": "Embraer, earnings release 4T25 (inglês)",
       "pagina": 6,
-      "fonte_secundaria": "Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Conferido pelo Lucas no PDF.",
       "conferido": true
     },
     {
@@ -166,8 +166,78 @@
       "por_que_importa": "Em menos de um ano, a empresa mais que dobrou o investimento para produzir mais jatos executivos: espera mais demanda do que esperava antes.",
       "fonte_primaria": "Embraer, earnings release 4T25 (inglês) e release de resultados 3T26 (português)",
       "pagina": 9,
-      "fonte_secundaria": "Localizado pelo assistente (leitura do PDF); falta a sua conferência visual.",
+      "fonte_secundaria": "Conferido pelo Lucas no PDF.",
       "conferido": true
+    },
+    {
+      "id": "E013",
+      "data": "2026-10-01",
+      "tipo": "fato",
+      "resumo": "A Embraer produziu 3 KC-390 em 2024, deve produzir 6 em 2026 e planeja chegar a 10 por ano em 2030.",
+      "premissa": "def_mg",
+      "efeito": "sobe",
+      "cenario": "base",
+      "por_que_importa": "Com a produção dobrando, os custos fixos da Defesa se diluem por mais aviões (inferência): é a parte estrutural da melhora de margem.",
+      "fonte_primaria": "Declarações da Embraer (localizar em apresentação de resultados, Investor Day ou comunicado)",
+      "pagina": null,
+      "fonte_secundaria": "InvestNews (2026) e Sociedade Militar (out/2026). Localizado pelo assistente; falta a sua conferência.",
+      "conferido": false
+    },
+    {
+      "id": "E014",
+      "data": "2026-01-27",
+      "tipo": "fato",
+      "resumo": "Dos 33 KC-390 firmes a entregar no fim de 2025, 10 são da Força Aérea Brasileira e 23 (cerca de 70%) de clientes estrangeiros.",
+      "premissa": "def_mg",
+      "efeito": "sobe",
+      "cenario": "base",
+      "por_que_importa": "A empresa cita 'mix de clientes' como causa da melhora. Com 70% da carteira em exportação, esse mix tende a continuar. Que exportação dá mais margem é inferência (não declarado pela empresa).",
+      "fonte_primaria": "Embraer, Release de Entregas e Backlog 4T25",
+      "pagina": 8,
+      "fonte_secundaria": "Localizado pelo assistente; falta a sua conferência.",
+      "conferido": false
+    },
+    {
+      "id": "E015",
+      "data": "2026-11-10",
+      "tipo": "fato",
+      "resumo": "Na teleconferência do 3T26, o diretor financeiro disse que a margem da Defesa no 4T26 não deve manter o nível do 2T e do 3T (por ajustes anuais de custo, inflação e câmbio nos contratos em reais e pelo momento do reconhecimento por porcentagem de conclusão), mas que 2026 será recorde, com margem de dois dígitos.",
+      "premissa": "def_mg",
+      "efeito": "misto",
+      "cenario": "todos",
+      "por_que_importa": "A empresa não promete os 15-17% como permanentes; sinaliza um patamar de 'dois dígitos' (10% ou mais) com oscilação trimestral.",
+      "fonte_primaria": "Embraer, teleconferência de resultados 3T26 (gravação no site de RI)",
+      "pagina": null,
+      "fonte_secundaria": "Transcrição publicada pela Mitrade / Motley Fool (11/11/2026). Localizado pelo assistente; falta a sua conferência.",
+      "conferido": false
+    },
+    {
+      "id": "E016",
+      "data": "2026-08-15",
+      "tipo": "opiniao",
+      "resumo": "Após o 2T26, o JPMorgan avaliou que a margem EBIT ajustada da Defesa poderia chegar a 15% com o aumento da produção do KC-390.",
+      "premissa": "def_mg",
+      "efeito": "sobe",
+      "cenario": "otimista",
+      "por_que_importa": "Mostra o que parte do mercado espera: serve para saber de quem a sua premissa discorda, não para justificá-la sozinha.",
+      "fonte_primaria": "Relatório do JPMorgan (não público)",
+      "pagina": null,
+      "fonte_secundaria": "BP Money (2026). Localizado pelo assistente; falta a sua conferência.",
+      "conferido": false
+    },
+    {
+      "id": "E017",
+      "data": "2026-11-02",
+      "tipo": "fato",
+      "resumo": "Depois do 3T26, a Grécia assinou contrato para 3 KC-390 (com opção de mais 3) e a Colômbia para 2 unidades.",
+      "premissa": "def_cresc",
+      "efeito": "sobe",
+      "cenario": "base",
+      "por_que_importa": "A carteira continua crescendo depois dos números do 3T26: sustenta o crescimento da receita da Defesa.",
+      "fonte_primaria": "Embraer, comunicados de imprensa (Grécia: 02/11/2026)",
+      "pagina": null,
+      "fonte_secundaria": "ASDNews e Gazeta do Povo (02/11/2026); Embraer na teleconferência do 3T26. Localizado pelo assistente; falta a sua conferência.",
+      "conferido": false
     }
   ]
 }

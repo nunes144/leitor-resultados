@@ -4,79 +4,207 @@
     {
       "nome": "Aviação Comercial",
       "itens": [
-        {"chave": "com_ent26", "rotulo": "Entregas em 2026", "unidade": "aviões", "formato": "inteiro",
-         "2026": 82, "pessimista": null, "base": null, "otimista": null,
-         "justificativa": "Meio da faixa do guidance (80 a 85). Até o 3T26: 10 + 20 + 22 = 52 entregas."},
-        {"chave": "com_cresc", "rotulo": "Crescimento das entregas, por ano", "unidade": "% a.a.", "formato": "percentual",
-         "2026": null, "pessimista": 0.0, "base": 0.05, "otimista": 0.09,
-         "justificativa": "Ponto de partida. Compare com a cobertura pela carteira no Resumo."},
-        {"chave": "com_reaj", "rotulo": "Reajuste da receita por avião entregue", "unidade": "% a.a.", "formato": "percentual",
-         "2026": 0.025, "pessimista": 0.01, "base": 0.025, "otimista": 0.04,
-         "justificativa": "Reajuste de preço mais efeito de mix (o E195-E2 é a maior parte da carteira). Ponto de partida."},
-        {"chave": "com_mg", "rotulo": "Margem EBIT ajustada", "unidade": "%", "formato": "percentual",
-         "2026": 0.01, "pessimista": 0.0, "base": 0.03, "otimista": 0.06,
-         "justificativa": "Real: 2,7% em 2025 e 0,4% nos 9M26; entre 2019 e 2025 nunca passou de 2,7%. O otimista supõe ganho de escala que o histórico recente ainda não mostra."}
+        {
+          "chave": "com_ent26",
+          "rotulo": "Entregas em 2026",
+          "unidade": "aviões",
+          "formato": "inteiro",
+          "2026": 82,
+          "pessimista": null,
+          "base": null,
+          "otimista": null,
+          "justificativa": "Meio da faixa do guidance (80 a 85). Até o 3T26: 10 + 20 + 22 = 52 entregas."
+        },
+        {
+          "chave": "com_cresc",
+          "rotulo": "Crescimento das entregas, por ano",
+          "unidade": "% a.a.",
+          "formato": "percentual",
+          "2026": null,
+          "pessimista": 0.0,
+          "base": 0.05,
+          "otimista": 0.09,
+          "justificativa": "Ponto de partida. Compare com a cobertura pela carteira no Resumo."
+        },
+        {
+          "chave": "com_reaj",
+          "rotulo": "Reajuste da receita por avião entregue",
+          "unidade": "% a.a.",
+          "formato": "percentual",
+          "2026": 0.025,
+          "pessimista": 0.01,
+          "base": 0.025,
+          "otimista": 0.04,
+          "justificativa": "Reajuste de preço mais efeito de mix (o E195-E2 é a maior parte da carteira). Ponto de partida."
+        },
+        {
+          "chave": "com_mg",
+          "rotulo": "Margem EBIT ajustada",
+          "unidade": "%",
+          "formato": "percentual",
+          "2026": 0.01,
+          "pessimista": 0.0,
+          "base": 0.03,
+          "otimista": 0.06,
+          "justificativa": "Real: 2,7% em 2025 e 0,4% nos 9M26; entre 2019 e 2025 nunca passou de 2,7%. O otimista supõe ganho de escala que o histórico recente ainda não mostra."
+        }
       ]
     },
     {
       "nome": "Aviação Executiva",
       "itens": [
-        {"chave": "exe_ent26", "rotulo": "Entregas em 2026", "unidade": "aviões", "formato": "inteiro",
-         "2026": 165, "pessimista": null, "base": null, "otimista": null,
-         "justificativa": "Meio da faixa do guidance (160 a 170). Até o 3T26: 29 + 45 + 41 = 115 entregas."},
-        {"chave": "exe_cresc", "rotulo": "Crescimento das entregas, por ano", "unidade": "% a.a.", "formato": "percentual",
-         "2026": null, "pessimista": 0.0, "base": 0.03, "otimista": 0.06,
-         "justificativa": "Mercado cíclico (segue a riqueza e as bolsas). Ponto de partida."},
-        {"chave": "exe_reaj", "rotulo": "Reajuste da receita por avião entregue", "unidade": "% a.a.", "formato": "percentual",
-         "2026": 0.03, "pessimista": 0.01, "base": 0.03, "otimista": 0.04,
-         "justificativa": "Ponto de partida."},
-        {"chave": "exe_mg", "rotulo": "Margem EBIT ajustada", "unidade": "%", "formato": "percentual",
-         "2026": 0.165, "pessimista": 0.11, "base": 0.14, "otimista": 0.17,
-         "justificativa": "Real: 12,0% em 2025 e 16,7% nos 9M26 (média 2022–2025 ≈ 11%). O base supõe que parte da melhora de 2026 se mantém."}
+        {
+          "chave": "exe_ent26",
+          "rotulo": "Entregas em 2026",
+          "unidade": "aviões",
+          "formato": "inteiro",
+          "2026": 165,
+          "pessimista": null,
+          "base": null,
+          "otimista": null,
+          "justificativa": "Meio da faixa do guidance (160 a 170). Até o 3T26: 29 + 45 + 41 = 115 entregas."
+        },
+        {
+          "chave": "exe_cresc",
+          "rotulo": "Crescimento das entregas, por ano",
+          "unidade": "% a.a.",
+          "formato": "percentual",
+          "2026": null,
+          "pessimista": 0.0,
+          "base": 0.03,
+          "otimista": 0.06,
+          "justificativa": "Mercado cíclico (segue a riqueza e as bolsas). Ponto de partida."
+        },
+        {
+          "chave": "exe_reaj",
+          "rotulo": "Reajuste da receita por avião entregue",
+          "unidade": "% a.a.",
+          "formato": "percentual",
+          "2026": 0.03,
+          "pessimista": 0.01,
+          "base": 0.03,
+          "otimista": 0.04,
+          "justificativa": "Ponto de partida."
+        },
+        {
+          "chave": "exe_mg",
+          "rotulo": "Margem EBIT ajustada",
+          "unidade": "%",
+          "formato": "percentual",
+          "2026": 0.165,
+          "pessimista": 0.11,
+          "base": 0.14,
+          "otimista": 0.17,
+          "justificativa": "Real: 12,0% em 2025 e 16,7% nos 9M26 (média 2022–2025 ≈ 11%). O base supõe que parte da melhora de 2026 se mantém."
+        }
       ]
     },
     {
       "nome": "Defesa & Segurança",
       "itens": [
-        {"chave": "def_cresc", "rotulo": "Crescimento da receita", "unidade": "% a.a.", "formato": "percentual",
-         "2026": 0.20, "pessimista": 0.05, "base": 0.12, "otimista": 0.18,
-         "justificativa": "Receita reconhecida pelo avanço dos contratos (KC-390). Até o 3T26 a receita somou 871,9, contra 638,7 nos 9M25."},
-        {"chave": "def_mg", "rotulo": "Margem EBIT ajustada", "unidade": "%", "formato": "percentual",
-         "2026": 0.145, "pessimista": 0.07, "base": 0.11, "otimista": 0.14,
-         "justificativa": "Real: 7,9% em 2025 e 14,7% nos 9M26; entre 2018 e 2024 ficou abaixo de 7%. Margem recente é exceção ou novo patamar? Pergunta-chave da tese."}
+        {
+          "chave": "def_cresc",
+          "rotulo": "Crescimento da receita",
+          "unidade": "% a.a.",
+          "formato": "percentual",
+          "2026": 0.2,
+          "pessimista": 0.05,
+          "base": 0.12,
+          "otimista": 0.18,
+          "justificativa": "Receita reconhecida pelo avanço dos contratos (KC-390). Até o 3T26 a receita somou 871,9, contra 638,7 nos 9M25."
+        },
+        {
+          "chave": "def_mg",
+          "rotulo": "Margem EBIT ajustada",
+          "unidade": "%",
+          "formato": "percentual",
+          "2026": 0.145,
+          "pessimista": 0.07,
+          "base": 0.11,
+          "otimista": 0.14,
+          "justificativa": "Base em 11% (decisão do Lucas, fase 2). Parte estrutural da melhora de 2026: produção do KC-390 dobrou (3 em 2024, 6 em 2026, meta de 10/ano em 2030; E013) e 70% da carteira do KC-390 é exportação (E014). Parte passageira: trimestres de 15-17% vêm do momento do reconhecimento por porcentagem de conclusão e dos ajustes anuais dos contratos em reais; a empresa só se comprometeu com margem de 'dois dígitos' (E015) e já reconheceu benefícios pontuais antes (E011). 11% fica entre o histórico (<8%) e os 12,5% dos últimos 12 meses. Pessimista 7% = volta ao histórico; otimista 14% = 2026 vira o novo normal (JPMorgan vê até 15%; E016)."
+        }
       ]
     },
     {
       "nome": "Serviços & Suporte",
       "itens": [
-        {"chave": "ser_cresc", "rotulo": "Crescimento da receita", "unidade": "% a.a.", "formato": "percentual",
-         "2026": 0.16, "pessimista": 0.05, "base": 0.09, "otimista": 0.12,
-         "justificativa": "Cresce com a frota em operação. Ponto de partida."},
-        {"chave": "ser_mg", "rotulo": "Margem EBIT ajustada", "unidade": "%", "formato": "percentual",
-         "2026": 0.165, "pessimista": 0.14, "base": 0.16, "otimista": 0.17,
-         "justificativa": "Real: 15,5% em 2025 e 16,8% nos 9M26; o negócio mais estável desde 2021."}
+        {
+          "chave": "ser_cresc",
+          "rotulo": "Crescimento da receita",
+          "unidade": "% a.a.",
+          "formato": "percentual",
+          "2026": 0.16,
+          "pessimista": 0.05,
+          "base": 0.09,
+          "otimista": 0.12,
+          "justificativa": "Cresce com a frota em operação. Ponto de partida."
+        },
+        {
+          "chave": "ser_mg",
+          "rotulo": "Margem EBIT ajustada",
+          "unidade": "%",
+          "formato": "percentual",
+          "2026": 0.165,
+          "pessimista": 0.14,
+          "base": 0.16,
+          "otimista": 0.17,
+          "justificativa": "Real: 15,5% em 2025 e 16,8% nos 9M26; o negócio mais estável desde 2021."
+        }
       ]
     },
     {
       "nome": "Outros e custos corporativos",
       "itens": [
-        {"chave": "out_cresc", "rotulo": "Crescimento da receita de Outros", "unidade": "% a.a.", "formato": "percentual",
-         "2026": 0.0, "pessimista": 0.0, "base": 0.03, "otimista": 0.05,
-         "justificativa": "Negócios pequenos; impacto mínimo na receita."},
-        {"chave": "out_ebit", "rotulo": "EBIT ajustado de Outros (por ano)", "unidade": "US$ mi", "formato": "dinheiro",
-         "2026": -80, "pessimista": -90, "base": -70, "otimista": -50,
-         "justificativa": "Real: -15,4 em 2025 e -61,3 nos 9M26. Dá prejuízo: por isso é um valor em dinheiro, e não uma margem."},
-        {"chave": "nao_alocado", "rotulo": "Despesas não alocadas (por ano)", "unidade": "US$ mi", "formato": "dinheiro",
-         "2026": -15, "pessimista": -40, "base": -30, "otimista": -20,
-         "justificativa": "Custos da empresa fora dos negócios. Real: -31,9 em 2025 e -11,1 nos 9M26."}
+        {
+          "chave": "out_cresc",
+          "rotulo": "Crescimento da receita de Outros",
+          "unidade": "% a.a.",
+          "formato": "percentual",
+          "2026": 0.0,
+          "pessimista": 0.0,
+          "base": 0.03,
+          "otimista": 0.05,
+          "justificativa": "Negócios pequenos; impacto mínimo na receita."
+        },
+        {
+          "chave": "out_ebit",
+          "rotulo": "EBIT ajustado de Outros (por ano)",
+          "unidade": "US$ mi",
+          "formato": "dinheiro",
+          "2026": -80,
+          "pessimista": -90,
+          "base": -70,
+          "otimista": -50,
+          "justificativa": "Real: -15,4 em 2025 e -61,3 nos 9M26. Dá prejuízo: por isso é um valor em dinheiro, e não uma margem."
+        },
+        {
+          "chave": "nao_alocado",
+          "rotulo": "Despesas não alocadas (por ano)",
+          "unidade": "US$ mi",
+          "formato": "dinheiro",
+          "2026": -15,
+          "pessimista": -40,
+          "base": -30,
+          "otimista": -20,
+          "justificativa": "Custos da empresa fora dos negócios. Real: -31,9 em 2025 e -11,1 nos 9M26."
+        }
       ]
     },
     {
       "nome": "Consolidado",
       "itens": [
-        {"chave": "da", "rotulo": "D&A sobre a receita", "unidade": "%", "formato": "percentual",
-         "2026": 0.03, "pessimista": 0.03, "base": 0.03, "otimista": 0.03,
-         "justificativa": "2025: (888,8 - 656,8) / 7.577,5 = 3,1%."}
+        {
+          "chave": "da",
+          "rotulo": "D&A sobre a receita",
+          "unidade": "%",
+          "formato": "percentual",
+          "2026": 0.03,
+          "pessimista": 0.03,
+          "base": 0.03,
+          "otimista": 0.03,
+          "justificativa": "2025: (888,8 - 656,8) / 7.577,5 = 3,1%."
+        }
       ]
     }
   ]
