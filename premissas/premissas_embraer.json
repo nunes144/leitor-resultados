@@ -93,9 +93,9 @@
           "formato": "percentual",
           "2026": 0.165,
           "pessimista": 0.11,
-          "base": 0.14,
+          "base": 0.125,
           "otimista": 0.17,
-          "justificativa": "Real: 12,0% em 2025 e 16,7% nos 9M26 (média 2022–2025 ≈ 11%). O base supõe que parte da melhora de 2026 se mantém."
+          "justificativa": "Base em 12,5% (decisão do Lucas, fase 2). Limpando tarifas (E001, E002) e o efeito pontual do 2T26 (E020), a margem real da Executiva está estável em ~14% desde o 3T25. Em 25/11/2026 os EUA propuseram voltar a tarifa de 10% sobre aviões do Brasil (E018), o que tiraria ~3 pontos; decisão em consulta pública, audiência em jan/2027. Sem saber se volta, uso o valor esperado entre 14% (sem tarifa) e 11% (com tarifa). Pessimista 11% = tarifa volta; otimista 17% = sem tarifa e preços subindo acima do normal."
         }
       ]
     },
