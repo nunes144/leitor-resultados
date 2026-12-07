@@ -271,14 +271,14 @@
       "id": "E020",
       "data": "2026-08-10",
       "tipo": "fato",
-      "resumo": "No 2T26, a margem EBIT ajustada da Executiva foi de 23,4%, ou 16,1% excluindo efeitos pontuais. No mesmo trimestre, a empresa citou um crédito tributário extraordinário de US$ 68 milhões.",
+      "resumo": "No 2T26, a margem EBIT ajustada da Executiva foi de 23,4%, ou 16,0% excluindo tarifas e créditos tributários pontuais (16,1% no release). O crédito tributário extraordinário somou US$ 67,4 milhões na empresa, dos quais US$ 59,5 milhões na Executiva (Valuation Guide).",
       "premissa": "exe_mg",
       "efeito": "desce",
       "cenario": "base",
-      "por_que_importa": "Sem o efeito pontual (cerca de US$ 53 milhões na Executiva, cálculo próprio), a margem dos 9M26 cai de 16,7% para cerca de 13,7%: a margem 'real' não deu o salto que o número cru sugere.",
+      "por_que_importa": "Sem o efeito pontual, a margem dos 9M26 da Executiva cai de 16,7% (reportada) para 14,3% (limpa): a margem 'real' não deu o salto que o número cru sugere.",
       "fonte_primaria": "Embraer, release e teleconferência de resultados 2T26 (10/08/2026)",
       "pagina": null,
-      "fonte_secundaria": "Motley Fool (transcrição) e PR Newswire (10/08/2026). Localizado pelo assistente; falta a sua conferência.",
+      "fonte_secundaria": "Motley Fool (transcrição) e PR Newswire (10/08/2026). Valores confirmados na aba EX. US TARIFFS AND TAX CREDITS do Valuation Guide 3T26 (margens_e_impostos.py). Falta a sua conferência.",
       "conferido": false
     },
     {
@@ -447,6 +447,48 @@
       "fonte_primaria": "Embraer, Valuation Guide 3T26, abas WORKING CAPITAL (bloco 'Embraer stand alone') e BACKLOG & DELIVERIES",
       "pagina": null,
       "fonte_secundaria": "Calculado pelo código (src/historico_giro.py). Para conferir: abra as abas no Valuation Guide.",
+      "conferido": false
+    },
+    {
+      "id": "E033",
+      "data": "2026-11-10",
+      "tipo": "fato",
+      "resumo": "Margem EBIT da Aviação Executiva sem tarifas dos EUA e sem créditos tributários pontuais (margem limpa): 16,3% (2T25), 14,7% (3T25), 13,7% (4T25), 8,7% (1T26), 16,0% (2T26) e 16,0% (3T26); 14,1% nos últimos 12 meses (4T25 a 3T26).",
+      "premissa": "exe_mg",
+      "efeito": "misto",
+      "cenario": "todos",
+      "por_que_importa": "É a âncora da premissa: sem tarifa, a margem estrutural da Executiva fica perto de 14%. O 1T costuma ser fraco (poucas entregas). Com a tarifa de volta (E018), perderia cerca de 2,5 a 3 pontos.",
+      "fonte_primaria": "Embraer, Valuation Guide 3T26, aba EX. US TARIFFS AND TAX CREDITS (o 3T26 vem da aba INCOME STATEMENT BY SEGMENT)",
+      "pagina": null,
+      "fonte_secundaria": "Calculado pelo código (src/margens_e_impostos.py). Para conferir: abra a aba no Valuation Guide.",
+      "conferido": false
+    },
+    {
+      "id": "E034",
+      "data": "2026-11-10",
+      "tipo": "fato",
+      "resumo": "Margem EBIT ajustada da Aviação Comercial por ano: 6,5% (2018), -3,1% (2019), -15,0% (2020), -1,7% (2021), 1,1% (2022), 1,1% (2023), 2,5% (2024), 2,7% (2025); 0,4% nos 9M26 (1T26: -9,7%; 2T26: 2,9%; 3T26: 2,4%).",
+      "premissa": "com_mg",
+      "efeito": "desce",
+      "cenario": "base",
+      "por_que_importa": "Desde 2019 a margem nunca passou de 2,7%. O base de 3,5% para 2027-2030 é uma aposta na melhora prometida pela empresa (E024): é um dos pontos mais otimistas embutidos no cenário base.",
+      "fonte_primaria": "Embraer, Valuation Guide 3T26, aba INCOME STATEMENT BY SEGMENT (bloco COMMERCIAL AVIATION)",
+      "pagina": null,
+      "fonte_secundaria": "Calculado pelo código (src/margens_e_impostos.py). Para conferir: abra a aba no Valuation Guide.",
+      "conferido": false
+    },
+    {
+      "id": "E035",
+      "data": "2026-11-10",
+      "tipo": "fato",
+      "resumo": "Imposto de renda pago em caixa sobre o EBIT ajustado: 14,3% em 2024 (US$ 101,2 mi), 11,2% em 2025 (US$ 73,6 mi) e 18,6% nos 9M26 (US$ 120,0 mi). O imposto contábil oscilou de 36% do lucro antes do IR (2024) para um crédito de US$ 91,4 mi (2025).",
+      "premissa": "imp",
+      "efeito": "sobe",
+      "cenario": "base",
+      "por_que_importa": "O imposto pago subiu em 2026 e sustenta o base de 18%. A premissa de 2026 estava em 13%, abaixo do que já foi pago até setembro: foi corrigida para 18%.",
+      "fonte_primaria": "Embraer, Valuation Guide 3T26, abas CASH FLOW ('Income tax and social contribution paid'), INCOME STATEMENT e MAIN FINANCIAL INDICATORS",
+      "pagina": null,
+      "fonte_secundaria": "Calculado pelo código (src/margens_e_impostos.py). Para conferir: abra as abas no Valuation Guide.",
       "conferido": false
     }
   ]

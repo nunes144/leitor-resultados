@@ -46,7 +46,7 @@
           "pessimista": 0.0,
           "base": 0.035,
           "otimista": 0.06,
-          "justificativa": "Base em 3,5% (decisão do Lucas, fase 2). A empresa mira ~5% em 2028 (E024) e há sinais a favor: carteira +42% com book-to-bill de 2,8x em 2025, ou seja, preços novos melhores (E027), e motores do E2 melhorando (E026). Mas a margem não passa de 2,7% desde 2019, os contratos antigos da pandemia ainda serão entregues por anos (E025), a melhora do 3T26 veio de compensação de fornecedores (E006) e a meta é da própria empresa. A melhora vem, mas mais devagar que o prometido. Pessimista 0% = negócio volta a não dar lucro; otimista 6% = supera a meta."
+          "justificativa": "Base em 3,5% (decisão do Lucas, fase 2). A empresa mira ~5% em 2028 (E024) e há sinais a favor: carteira +42% com book-to-bill de 2,8x em 2025, ou seja, preços novos melhores (E027), e motores do E2 melhorando (E026). Mas a margem não passa de 2,7% desde 2019, os contratos antigos da pandemia ainda serão entregues por anos (E025), a melhora do 3T26 veio de compensação de fornecedores (E006) e a meta é da própria empresa. A melhora vem, mas mais devagar que o prometido. Pessimista 0% = negócio volta a não dar lucro; otimista 6% = supera a meta. Histórico oficial (margens_e_impostos.py; E034): margem anual entre -15,0% e 2,7% de 2019 a 2025 e só 0,4% nos 9M26 (1T26: -9,7%). O base de 3,5% é, portanto, uma aposta na melhora prometida pela empresa, acima de todo o histórico recente."
         }
       ]
     },
@@ -95,7 +95,7 @@
           "pessimista": 0.11,
           "base": 0.125,
           "otimista": 0.17,
-          "justificativa": "Base em 12,5% (decisão do Lucas, fase 2). Limpando tarifas (E001, E002) e o efeito pontual do 2T26 (E020), a margem real da Executiva está estável em ~14% desde o 3T25. Em 25/11/2026 os EUA propuseram voltar a tarifa de 10% sobre aviões do Brasil (E018), o que tiraria ~3 pontos; decisão em consulta pública, audiência em jan/2027. Sem saber se volta, uso o valor esperado entre 14% (sem tarifa) e 11% (com tarifa). Pessimista 11% = tarifa volta; otimista 17% = sem tarifa e preços subindo acima do normal."
+          "justificativa": "Base em 12,5% (decisão do Lucas, fase 2). Limpando tarifas (E001, E002) e o efeito pontual do 2T26 (E020), a margem real da Executiva está estável em ~14% desde o 3T25. Em 25/11/2026 os EUA propuseram voltar a tarifa de 10% sobre aviões do Brasil (E018), o que tiraria ~3 pontos; decisão em consulta pública, audiência em jan/2027. Sem saber se volta, uso o valor esperado entre 14% (sem tarifa) e 11% (com tarifa). Pessimista 11% = tarifa volta; otimista 17% = sem tarifa e preços subindo acima do normal. Dado oficial (aba EX. US TARIFFS AND TAX CREDITS do Valuation Guide; E033): margem limpa, sem tarifas e sem créditos pontuais, de 14,1% nos últimos 12 meses (4T25 a 3T26), o que confirma o ponto de partida de ~14% sem tarifa."
         }
       ]
     },
@@ -226,11 +226,11 @@
           "rotulo": "Impostos pagos sobre o EBIT ajustado",
           "unidade": "%",
           "formato": "percentual",
-          "2026": 0.13,
+          "2026": 0.18,
           "pessimista": 0.25,
           "base": 0.18,
           "otimista": 0.13,
-          "justificativa": "Valuation Guide: 14,3% em 2024 e 11,2% em 2025, bem abaixo da alíquota de 34%. Motivo a conferir (créditos fiscais?). Base: alta moderada; pessimista: alta forte; otimista: nível atual."
+          "justificativa": "Imposto PAGO (caixa) sobre o EBIT ajustado, Valuation Guide (margens_e_impostos.py; E035): 14,3% em 2024, 11,2% em 2025 e 18,6% nos 9M26, bem abaixo da alíquota de 34%. 2026 = 18%, coerente com os US$ 120 mi já pagos até setembro (com 13% o ano inteiro daria menos do que já foi pago). Base 18% = nível de 2026; pessimista 25% = alta forte; otimista 13% = volta ao nível de 2024-25. O imposto contábil não serve de base: oscila demais (36% em 2024, crédito em 2025) por impostos diferidos e câmbio."
         },
         {
           "chave": "cart_cresc",
