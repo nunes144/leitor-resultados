@@ -25,7 +25,7 @@ from triagem import DIRECOES, carregar_json, carregar_premissas, salvar_json
 
 CAMINHO_EVENTOS = "outputs/radar/eventos.json"
 CAMINHO_CACHE = "outputs/radar/cache_eventos.json"
-VERSAO_PROMPT = "g1"
+VERSAO_PROMPT = "g2"
 RELEVANCIAS = ["alta", "media"]
 
 INSTRUCOES = """Você ajuda um analista de ações que acompanha a Embraer. Você recebe a lista de premissas
@@ -34,7 +34,9 @@ Muitas notícias contam o MESMO evento. Agrupe-as. Responda SOMENTE com JSON vá
 
 Mesmo evento = mesmo fato. Exemplo: a proposta de uma tarifa, a reação da empresa a ela, a queda das
 ações por causa dela e a resposta do governo formam UM evento. Fatos diferentes sobre o mesmo tema
-(ex.: contratos com dois países diferentes) são eventos diferentes.
+(ex.: contratos com dois países diferentes) são eventos diferentes, MESMO que pareçam parte de uma
+tendência: cada país, cliente ou contrato é um evento separado (ex.: compra do KC-390 por Portugal e
+compra pela Grécia = dois eventos). Antes de responder, confira que TODOS os números de notícia aparecem.
 
 Para cada evento, devolva:
 - "resumo": uma frase em português descrevendo o fato. Não invente nada além do que os títulos dizem.
@@ -201,7 +203,8 @@ def main():
     print(f"\nRelatório: {caminho_relatorio}  (no VS Code, abra e aperte Ctrl+Shift+V)")
     print("\nEventos de relevância alta (número de notícias):")
     for e in altas:
-        print(f"  [{len(e['noticias']):>2}] {e['resumo'][:110]}")
+        aviso = "[aviso] " if e["problemas"] else ""
+        print(f"  [{len(e['noticias']):>2}] {aviso}{e['resumo'][:110]}")
 
 
 if __name__ == "__main__":
