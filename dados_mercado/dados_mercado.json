@@ -1,0 +1,102 @@
+{
+  "_leia_me": "Dados de mercado do valuation (o que NÃO vem dos documentos da Embraer). Percentuais em fração (0.05 = 5%); dinheiro em US$ milhões. 'conferido': true só depois que VOCÊ viu o número na fonte. Números que o código lê do Valuation Guide (dívida, caixa, ações) não ficam aqui. 'escolhas' guarda as suas decisões.",
+  "data_base": "2026-12-01",
+  "itens": [
+    {
+      "chave": "rf",
+      "rotulo": "Juro sem risco: título do Tesouro dos EUA de 10 anos",
+      "valor": 0.0506,
+      "data": "2026-12-01",
+      "fonte": "FRED, série DGS10 (Federal Reserve, H.15)",
+      "observacao": "Convenção: data fixa igual à data-base do valuation. Média de novembro/2026 no FRED: 4,97%.",
+      "conferido": false
+    },
+    {
+      "chave": "erp",
+      "rotulo": "Prêmio de risco de mercado maduro",
+      "valor": 0.042,
+      "data": "2026-07-01",
+      "fonte": "Damodaran (NYU Stern), Country Risk 2026 edition e ctryprem.xlsx, atualização de 01/07/2026",
+      "observacao": "Prêmio implícito do S&P 500 menos o spread de calote dos EUA. Par de datas coerente com o risco-país.",
+      "conferido": false
+    },
+    {
+      "chave": "crp",
+      "rotulo": "Prêmio de risco-país do Brasil",
+      "valor": 0.031,
+      "data": "2026-07-01",
+      "fonte": "Damodaran (NYU Stern), ctryprem.xlsx, atualização de 01/07/2026",
+      "observacao": "Versão de janeiro/2026: 3,24% (rating Ba1). O valor de julho veio de um agregador: confirmar na planilha.",
+      "conferido": false
+    },
+    {
+      "chave": "beta_setor_eua",
+      "rotulo": "Beta desalavancado e corrigido pelo caixa, Aerospace/Defense, empresas dos EUA",
+      "valor": 0.87,
+      "data": "2026-01",
+      "fonte": "Damodaran (NYU Stern), Betas by Sector (US), dados de janeiro/2026",
+      "observacao": "79 empresas. O código realavanca com a dívida da Embraer.",
+      "conferido": false
+    },
+    {
+      "chave": "beta_setor_global",
+      "rotulo": "Beta desalavancado e corrigido pelo caixa, Aerospace/Defense, empresas do mundo",
+      "valor": 1.17,
+      "data": "2026-01",
+      "fonte": "Damodaran (NYU Stern), Betas by Sector (Global), dados de janeiro/2026",
+      "observacao": "319 empresas. Usado na sensibilidade.",
+      "conferido": false
+    },
+    {
+      "chave": "valor_mercado",
+      "rotulo": "Valor de mercado das ações da Embraer",
+      "valor": 12200,
+      "data": "2026-09-30",
+      "fonte": "Release de resultados do 3T26 (anotar a página)",
+      "observacao": "Usado nos pesos do WACC. Inclui o valor da participação na Eve.",
+      "conferido": false
+    },
+    {
+      "chave": "spread_divida",
+      "rotulo": "Spread da dívida da Embraer sobre o Tesouro dos EUA",
+      "valor": 0.013,
+      "data": "2025-10",
+      "fonte": "Emissões de bonds: 2035 a Tesouro + 158 bp (Brazil Journal, fev/2025); 2038 cotado a Tesouro + 129 bp (MNI Markets, out/2025)",
+      "observacao": "ESTIMATIVA. Custo da dívida = juro sem risco + spread. Rating Baa3/BBB/BBB-.",
+      "conferido": false
+    },
+    {
+      "chave": "imposto_marginal",
+      "rotulo": "Alíquota de imposto marginal no Brasil",
+      "valor": 0.34,
+      "data": "2026-01",
+      "fonte": "Damodaran (NYU Stern), ctryprem (alíquota corporativa do Brasil)",
+      "observacao": "Usada na realavancagem do beta e no benefício fiscal da dívida. A Embraer paga na prática 11% a 14% (historico_caixa.py).",
+      "conferido": false
+    },
+    {
+      "chave": "participacao_eve",
+      "rotulo": "Participação da Embraer na Eve",
+      "valor": null,
+      "data": null,
+      "fonte": "Release do 3T26 ou documentos da Eve (a buscar)",
+      "observacao": "PENDENTE. Necessário para somar a Eve pelo valor de mercado.",
+      "conferido": false
+    },
+    {
+      "chave": "valor_mercado_eve",
+      "rotulo": "Valor de mercado da Eve",
+      "valor": null,
+      "data": null,
+      "fonte": "Cotação da Eve na bolsa (a buscar)",
+      "observacao": "PENDENTE.",
+      "conferido": false
+    }
+  ],
+  "escolhas": {
+    "beta_base": "beta_setor_eua",
+    "fator_risco_pais_base": 1.0,
+    "fator_risco_pais_sensibilidade": 0.5,
+    "justificativa": "Decisão do Lucas (provisória): beta do setor nos EUA realavancado (0,96) no caso base, porque a Embraer concorre e vende principalmente lá; beta global (1,30) na sensibilidade. Risco-país inteiro no base, porque a produção está no Brasil; 50% na sensibilidade, porque a receita é majoritariamente externa."
+  }
+}
