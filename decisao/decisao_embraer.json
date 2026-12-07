@@ -1,0 +1,37 @@
+{
+  "_leia_me": "SUA decisão sobre a Embraer, registrada para ser cobrada depois. O painel (python src/painel_decisao.py) compara os números de hoje com os do dia da decisão e avisa se algum gatilho mudou. Exercício didático: não é recomendação de investimento. Ao tomar uma nova decisão, atualize data, números do dia e veredito.",
+  "data": "2026-12-07",
+  "veredito": "Neutro, com viés negativo",
+  "acao": "Não comprar a US$ 17,08. Não apostar contra a ação.",
+  "resumo": "Com as minhas premissas, o preço embute mais otimismo do que as evidências sustentam: valor esperado de US$ 14,30 (16% abaixo do preço), WACC implícito de 9,3% contra 11,1% e 43% de chance exigida para o otimista contra 20%. Não há margem de segurança em nenhuma lente. Mas a convicção não basta para vender: com metade do risco-país o preço fica justo (US$ 16,74) e o otimista (+52%) é plausível.",
+  "na_decisao": {
+    "preco": 17.08,
+    "valor_esperado": 14.30,
+    "valor_esperado_risco_pais_50": 16.74
+  },
+  "margem_de_seguranca": 0.15,
+  "tolerancia_revisao": 0.10,
+  "gatilhos": [
+    {
+      "data_prevista": "2027-01",
+      "evento": "Audiência do USTR sobre a volta da tarifa de 10% (E018)",
+      "premissa": "exe_mg",
+      "se_favoravel": "Tarifa arquivada: margem da Executiva tende a ~14% (rumo ao otimista).",
+      "se_desfavoravel": "Tarifa volta: margem da Executiva vai a ~11% (pessimista)."
+    },
+    {
+      "data_prevista": "2027-03",
+      "evento": "Resultado do 4T26: crescimento da carteira de pedidos",
+      "premissa": "cart_cresc",
+      "se_favoravel": "Carteira crescendo acima de 10% a.a.: premissa que mais pesa vai ao otimista.",
+      "se_desfavoravel": "Carteira encolhendo: rumo ao pessimista (-3% a.a.)."
+    },
+    {
+      "data_prevista": "2027-03",
+      "evento": "Resultado do 4T26: margem da Aviação Comercial",
+      "premissa": "com_mg",
+      "se_favoravel": "Margem se aproximando dos 5% prometidos para 2028 (E024).",
+      "se_desfavoravel": "Margem abaixo de 2,7% (padrão desde 2019; E034)."
+    }
+  ]
+}
