@@ -1,0 +1,7 @@
+{
+  "_leia_me": "SUAS probabilidades para os três cenários de premissas_embraer.json. Em fração (0.20 = 20%); a soma tem que dar 1. Valores iniciais propostos pelo assistente como ponto de partida: revise e justifique com as suas palavras. Rode depois: python src/cenarios.py",
+  "pessimista": 0.20,
+  "base": 0.60,
+  "otimista": 0.20,
+  "justificativa": "Proposta inicial do assistente. Cada extremo exige que TODAS as premissas deem errado (ou certo) ao mesmo tempo, o que é menos provável do que cada uma isolada; por isso o base fica com a maior parte (60%). Pesos iguais nos extremos porque as evidências apontam para os dois lados: a favor, carteira recorde (E031) e meta de margem da Comercial (E024); contra, a possível volta da tarifa dos EUA (E018, decisão em jan/2027) e o histórico fraco da Comercial (E034)."
+}
