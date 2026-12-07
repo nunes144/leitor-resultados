@@ -1,7 +1,8 @@
 """Acrescenta a aba Valuation à planilha outputs/modelo_embraer.xlsx (rode antes o gerar_modelo.py).
 
 Fluxo de caixa descontado (DCF) da Embraer SEM a Eve, nos três cenários:
-  caixa livre 2026-2030 (a partir do EBITDA, receita e EBIT da aba Modelo e das premissas de caixa)
+  caixa livre 2026-2030 (a partir do EBITDA, receita e EBIT da aba Modelo e das premissas de caixa;
+  o capital de giro vem do aumento da carteira de pedidos)
   -> valor presente pelo WACC -> valor terminal -> + caixa líquido sem Eve + fatia na Eve
   -> valor das ações -> valor por ação, comparado ao valor de mercado.
 E uma tabela de sensibilidade (WACC x crescimento na perpetuidade) para o cenário base.
@@ -26,6 +27,7 @@ from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Font, PatternFill
 
 import leitor_guide as guide
+from historico_giro import ler_giro
 from taxa_desconto import calcular, carregar_mercado, divida_bruta_sem_eve
 
 CAMINHO_XLSX = "outputs/modelo_embraer.xlsx"
@@ -86,6 +88,9 @@ def ler_guide():
     d["fcl_9m"] = sum(guide.indicador(wb, "Adjusted free cash flow w/o EVE", t) for t in TRIMESTRES_2026)
     d["juros_9m"] = -sum(guide.ler(guide.aba(wb, "CASH FLOW"), "CONSOLIDATED STATEMENTS OF CASH FLOWS",
                                    "Interest paid", t, so_tabela=False) for t in TRIMESTRES_2026)
+    d["carteira"] = guide.ler(guide.aba(wb, "BACKLOG & DELIVERIES"), "FIRM ORDER BACKLOG", "Total Backlog", "3Q26")
+    giro_ws = guide.aba(wb, "WORKING CAPITAL")
+    d["giro_9m"] = ler_giro(giro_ws, "Working Capital (A-B)", "4Q25") - ler_giro(giro_ws, "Working Capital (A-B)", "3Q26")
     return d
 
 
@@ -105,7 +110,7 @@ def main():
         print("Não achei", CAMINHO_XLSX, "- rode antes: python src/gerar_modelo.py")
         sys.exit(1)
     P = achar_linhas_premissas(wb["Premissas"])
-    for chave in ("inv", "imp", "giro", "outros_caixa", "g"):
+    for chave in ("inv", "imp", "cart_cresc", "giro_cart", "outros_caixa", "g"):
         if chave not in P:
             print(f"A premissa '{chave}' não está na aba Premissas. Confira premissas_embraer.json.")
             sys.exit(1)
@@ -208,7 +213,11 @@ def main():
              ("fcl_9m", "Caixa livre sem Eve já gerado em 1T26-3T26 (após juros)", G["fcl_9m"],
               "Valuation Guide, MAIN FINANCIAL INDICATORS, 'Adjusted free cash flow w/o EVE' (1T26+2T26+3T26)"),
              ("juros_9m", "Juros pagos em 1T26-3T26", G["juros_9m"],
-              "Valuation Guide, CASH FLOW, 'Interest paid' (1T26+2T26+3T26)")]
+              "Valuation Guide, CASH FLOW, 'Interest paid' (1T26+2T26+3T26)"),
+             ("carteira", "Carteira de pedidos total (3T26)", G["carteira"],
+              "Valuation Guide 3T26, BACKLOG & DELIVERIES, 'Total Backlog'"),
+             ("giro_9m", "Caixa trazido pelo capital de giro em 1T26-3T26", G["giro_9m"],
+              "Valuation Guide, WORKING CAPITAL (sem Eve): capital de giro do 4T25 menos o do 3T26")]
     for chave, texto, valor, fonte_txt in ponte:
         r += 1
         rotulo(r, texto, "milhões" if chave == "acoes" else "US$ mi")
@@ -247,7 +256,8 @@ def main():
         nova("ebitda", "EBITDA ajustado")
         nova("inv", "(−) Investimento sem Eve")
         nova("imp", "(−) Impostos pagos")
-        nova("giro", "(±) Capital de giro")
+        nova("carteira", "Carteira de pedidos no fim do período")
+        nova("giro", "(±) Capital de giro (caixa x aumento da carteira)")
         nova("outros", "(±) Outros itens de caixa")
         nova("fcl", "(=) Caixa livre antes dos juros (ano inteiro)", negrito=True)
         nova("realizado", "(−) Já gerado em 1T26-3T26 (antes dos juros)")
@@ -262,10 +272,13 @@ def main():
             escreve(f"{c}{linhas['ebitda']}", f"=Modelo!{c}{M[nome]['ebitda']}", VERDE, NUM)
             escreve(f"{c}{linhas['inv']}", f"=-{c}{linhas['receita']}*{prem('inv', pc)}", PRETO, NUM)
             escreve(f"{c}{linhas['imp']}", f"=-{c}{linhas['ebit']}*{prem('imp', pc)}", PRETO, NUM)
-            escreve(f"{c}{linhas['giro']}", f"={c}{linhas['receita']}*{prem('giro', pc)}", PRETO, NUM)
+            anterior = E["carteira"] if i == 0 else f"{COLS[i - 1]}{linhas['carteira']}"
+            escreve(f"{c}{linhas['carteira']}", f"={anterior}*(1+{prem('cart_cresc', pc)})", PRETO, NUM)
+            giro = f"{prem('giro_cart', pc)}*({c}{linhas['carteira']}-{anterior})"
+            escreve(f"{c}{linhas['giro']}", f"={giro}+{E['giro_9m']}" if i == 0 else f"={giro}", PRETO, NUM)
             escreve(f"{c}{linhas['outros']}", f"={prem('outros_caixa', pc)}", VERDE, NUM)
-            escreve(f"{c}{linhas['fcl']}",
-                    f"=SUM({c}{linhas['ebitda']},{c}{linhas['inv']}:{c}{linhas['outros']})", PRETO, NUM, True)
+            escreve(f"{c}{linhas['fcl']}", f"={c}{linhas['ebitda']}+{c}{linhas['inv']}+{c}{linhas['imp']}"
+                                           f"+{c}{linhas['giro']}+{c}{linhas['outros']}", PRETO, NUM, True)
             if i == 0:
                 escreve(f"{c}{linhas['realizado']}", f"=-({E['fcl_9m']}+{E['juros_9m']})", PRETO, NUM)
                 escreve(f"{c}{linhas['descontar']}", f"={c}{linhas['fcl']}+{c}{linhas['realizado']}", PRETO, NUM, True)
@@ -276,6 +289,8 @@ def main():
             escreve(f"{c}{linhas['vp']}", f"={c}{linhas['descontar']}*{c}{linhas['fator']}", PRETO, NUM, True)
         nota(linhas["realizado"], "Oficial: caixa livre sem Eve de 1T26 a 3T26 + juros pagos (para ficar antes dos juros)")
         nota(linhas["tempo"], "Convenção de meio de período: o caixa entra ao longo do ano, não só em 31/12")
+        nota(linhas["carteira"], "2026: carteira do 3T26 crescendo no 4T26; depois, crescimento anual do cenário")
+        nota(linhas["giro"], "2026: giro já realizado nos 9M26 (oficial) + o do 4T26")
 
         r += 1
         g_cel = prem("g", pcol)

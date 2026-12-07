@@ -233,15 +233,26 @@
           "justificativa": "Valuation Guide: 14,3% em 2024 e 11,2% em 2025, bem abaixo da alíquota de 34%. Motivo a conferir (créditos fiscais?). Base: alta moderada; pessimista: alta forte; otimista: nível atual."
         },
         {
-          "chave": "giro",
-          "rotulo": "Capital de giro: entrada (+) ou saída (-) de caixa sobre a receita",
+          "chave": "cart_cresc",
+          "rotulo": "Crescimento da carteira de pedidos (2026: só o 4T26)",
+          "unidade": "% a.a.",
+          "formato": "percentual",
+          "2026": 0.01,
+          "pessimista": -0.03,
+          "base": 0.05,
+          "otimista": 0.1,
+          "justificativa": "Carteira total (Valuation Guide): US$ 26,3 bi no 4T24, 31,6 bi no 4T25 (+20%) e 35,7 bi no 3T26 (+13% em 9 meses). Recorde puxado pela Defesa; não deve crescer nesse ritmo para sempre. 2026 = só o 4T26 (no 4T25 a carteira subiu 1,1%). Pessimista: carteira encolhe (cancelamentos, poucos pedidos novos). Otimista: novos contratos de Defesa e E2."
+        },
+        {
+          "chave": "giro_cart",
+          "rotulo": "Caixa do capital de giro por US$ de aumento da carteira",
           "unidade": "%",
           "formato": "percentual",
-          "2026": 0.02,
-          "pessimista": -0.01,
-          "base": 0.01,
-          "otimista": 0.025,
-          "justificativa": "Valuation Guide: +6,0% em 2024 e +2,3% em 2025 (adiantamentos de clientes). Depende de a carteira de pedidos continuar crescendo; no pessimista ela para e o giro consome caixa."
+          "2026": 0.06,
+          "pessimista": 0.06,
+          "base": 0.06,
+          "otimista": 0.06,
+          "justificativa": "Valuation Guide, aba WORKING CAPITAL (sem Eve), do 4T24 ao 3T26: a carteira subiu US$ 9.363 mi; os adiantamentos de clientes subiram 907 (9,7% do aumento), mas estoques e outros itens também cresceram, e o capital de giro trouxe no total 570 (6,1% do aumento). Vale nos dois sentidos: se a carteira encolher, o giro consome caixa."
         },
         {
           "chave": "outros_caixa",

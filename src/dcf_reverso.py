@@ -14,7 +14,7 @@ Usa as mesmas contas do sensibilidade.py (que confere com a aba Valuation). Não
 Uso:
     python src/dcf_reverso.py
 """
-from sensibilidade import TEMPO, TEMPO_TERMINAL, carregar_entradas, projetar, valor_por_acao
+from sensibilidade import TEMPO, TEMPO_TERMINAL, carregar_entradas, fluxos_de_caixa, valor_por_acao
 
 CAMINHO_SAIDA = "outputs/dcf_reverso.md"
 LIMITES = {"percentual": (-0.5, 0.8), "dinheiro": (-2000.0, 2000.0)}  # faixa de busca da premissa
@@ -40,14 +40,8 @@ def resolver(funcao, alvo, baixo, alto, passos=80):
 
 def valor_com_wacc(premissas, h, v, g, wacc):
     """Valor por ação do cenário base com um WACC dado (mesma conta do valor_por_acao)."""
-    p = lambda chave, ano: premissas[chave]["2026"] if ano == 0 else premissas[chave]["base"]
-    receita, ebit, ebitda = projetar(premissas, h, "base")
-    fluxos = []
-    for a in range(5):
-        fcl = (ebitda[a] - receita[a] * p("inv", a) - ebit[a] * p("imp", a)
-               + receita[a] * p("giro", a) + p("outros_caixa", a))
-        fluxos.append(fcl - (g["fcl_9m"] + g["juros_9m"]) if a == 0 else fcl)
-    cresc = p("g", 4)
+    fluxos = fluxos_de_caixa(premissas, h, g, "base")
+    cresc = premissas["g"]["base"]
     soma_vp = sum(f / (1 + wacc) ** t for f, t in zip(fluxos, TEMPO))
     vp_vt = fluxos[-1] * (1 + cresc) / (wacc - cresc) / (1 + wacc) ** TEMPO_TERMINAL
     return (soma_vp + vp_vt + g["caixa"] + v["participacao_eve"] * v["valor_mercado_eve"]) / g["acoes"]

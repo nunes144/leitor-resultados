@@ -14,6 +14,7 @@ Não usa IA. Uso:
 import json
 
 import leitor_guide as guide
+from historico_giro import ler_giro
 from taxa_desconto import calcular, carregar_mercado, divida_bruta_sem_eve
 
 CAMINHO_PREMISSAS = "premissas/premissas_embraer.json"
@@ -48,7 +49,10 @@ def carregar_entradas():
                             "Basic", "3Q26", so_tabela=False),
          "fcl_9m": sum(guide.indicador(wb, "Adjusted free cash flow w/o EVE", t) for t in ("1Q26", "2Q26", "3Q26")),
          "juros_9m": -sum(guide.ler(guide.aba(wb, "CASH FLOW"), "CONSOLIDATED STATEMENTS OF CASH FLOWS",
-                                    "Interest paid", t, so_tabela=False) for t in ("1Q26", "2Q26", "3Q26"))}
+                                    "Interest paid", t, so_tabela=False) for t in ("1Q26", "2Q26", "3Q26")),
+         "carteira": guide.ler(guide.aba(wb, "BACKLOG & DELIVERIES"), "FIRM ORDER BACKLOG", "Total Backlog", "3Q26")}
+    giro_ws = guide.aba(wb, "WORKING CAPITAL")
+    g["giro_9m"] = ler_giro(giro_ws, "Working Capital (A-B)", "4Q25") - ler_giro(giro_ws, "Working Capital (A-B)", "3Q26")
     return premissas, h, valores, escolhas, g
 
 
@@ -84,18 +88,31 @@ def projetar(premissas, h, cenario, troca=None):
     return receita, ebit, ebitda
 
 
+def fluxos_de_caixa(premissas, h, g, cenario, troca=None):
+    """Caixa livre a descontar de 2026 (só o 4T26) a 2030 (mesma lógica da aba Valuation).
+
+    Capital de giro = caixa por US$ de aumento da carteira x aumento da carteira de pedidos.
+    Em 2026: o giro já realizado nos 9M26 (oficial) + o do 4T26.
+    """
+    p = lambda chave, ano: premissa(premissas, chave, cenario, ano, troca)
+    receita, ebit, ebitda = projetar(premissas, h, cenario, troca)
+    carteira_antes, fluxos = g["carteira"], []
+    for a in range(5):
+        carteira = carteira_antes * (1 + p("cart_cresc", a))
+        giro = p("giro_cart", a) * (carteira - carteira_antes) + (g["giro_9m"] if a == 0 else 0)
+        carteira_antes = carteira
+        fcl = ebitda[a] - receita[a] * p("inv", a) - ebit[a] * p("imp", a) + giro + p("outros_caixa", a)
+        fluxos.append(fcl - (g["fcl_9m"] + g["juros_9m"]) if a == 0 else fcl)
+    return fluxos
+
+
 def valor_por_acao(premissas, h, v, escolhas, g, cenario, troca=None, beta=None, fator_crp=None):
     """Mesma lógica da aba Valuation. Devolve (valor por ação, WACC, parte do valor terminal)."""
     p = lambda chave, ano: premissa(premissas, chave, cenario, ano, troca)
     beta = v[escolhas["beta_base"]] if beta is None else beta
     fator_crp = escolhas["fator_risco_pais_base"] if fator_crp is None else fator_crp
     wacc = calcular(v, g["divida"], beta, fator_crp)["wacc"]
-    receita, ebit, ebitda = projetar(premissas, h, cenario, troca)
-    fluxos = []
-    for a in range(5):
-        fcl = (ebitda[a] - receita[a] * p("inv", a) - ebit[a] * p("imp", a)
-               + receita[a] * p("giro", a) + p("outros_caixa", a))
-        fluxos.append(fcl - (g["fcl_9m"] + g["juros_9m"]) if a == 0 else fcl)
+    fluxos = fluxos_de_caixa(premissas, h, g, cenario, troca)
     soma_vp = sum(f / (1 + wacc) ** t for f, t in zip(fluxos, TEMPO))
     cresc = p("g", 4)
     vp_vt = fluxos[-1] * (1 + cresc) / (wacc - cresc) / (1 + wacc) ** TEMPO_TERMINAL
