@@ -77,19 +77,19 @@
     {
       "chave": "participacao_eve",
       "rotulo": "Participação da Embraer na Eve",
-      "valor": null,
-      "data": null,
-      "fonte": "Release do 3T26 ou documentos da Eve (a buscar)",
-      "observacao": "PENDENTE. Necessário para somar a Eve pelo valor de mercado.",
+      "valor": 0.69,
+      "data": "2025-08",
+      "fonte": "Brazil Stock Guide / Valor Econômico (ago/2025), aumento de capital de US$ 300 mi com o BNDES. Fonte primária a conferir: 10-Q da Eve (maiores acionistas) ou notas do release da Embraer",
+      "observacao": "Fonte secundária e antiga: pode ter mudado com aumentos de capital posteriores.",
       "conferido": false
     },
     {
       "chave": "valor_mercado_eve",
       "rotulo": "Valor de mercado da Eve",
-      "valor": null,
-      "data": null,
-      "fonte": "Cotação da Eve na bolsa (a buscar)",
-      "observacao": "PENDENTE.",
+      "valor": 672.6,
+      "data": "2026-11-13",
+      "fonte": "Fox Business, cotação da EVEX em 13/11/2026: US$ 1,78 por ação, 348,5 milhões de ações",
+      "observacao": "Provisório: trocar pela cotação de 01/12/2026 (data-base) vezes as ações do 10-Q mais recente.",
       "conferido": false
     }
   ],
