@@ -1,0 +1,57 @@
+{
+  "_leia_me": "Múltiplos das concorrentes (comparação relativa). Valores em bilhões, na moeda de cada empresa: o múltiplo (EV / EBIT) não depende da moeda, desde que EV e EBIT estejam na mesma. EV = valor de mercado + dívida - caixa. EBIT e EBITDA dos últimos 12 meses (LTM), como o agregador calcula (contábil, não ajustado). 'usar': false tira a empresa da mediana sem apagar o registro. 'conferido': true só depois que VOCÊ conferir o EBIT no relatório oficial da empresa e o valor de mercado na data.",
+  "concorrentes": [
+    {
+      "nome": "Textron (Cessna e Beechcraft)",
+      "ticker": "NYSE: TXT",
+      "moeda": "USD",
+      "ev": 16.09,
+      "ebitda_ltm": 1.69,
+      "ebit_ltm": 1.29,
+      "data": "2026-11-20",
+      "fonte": "stockanalysis.com (dados S&P Global), página de estatísticas, preço de 20/11/2026",
+      "observacao": "Concorrente direta da Executiva (Phenom x Citation). Tem também helicópteros (Bell) e defesa.",
+      "usar": true,
+      "conferido": false
+    },
+    {
+      "nome": "General Dynamics (Gulfstream)",
+      "ticker": "NYSE: GD",
+      "moeda": "USD",
+      "ev": 96.78,
+      "ebitda_ltm": 6.82,
+      "ebit_ltm": 5.87,
+      "data": "2026-11-20",
+      "fonte": "stockanalysis.com (dados S&P Global), página de estatísticas, preço de 20/11/2026",
+      "observacao": "Gulfstream concorre com os Praetor; o resto é defesa (navios, blindados, TI). Empresa muito maior e mais diversificada.",
+      "usar": true,
+      "conferido": false
+    },
+    {
+      "nome": "Bombardier",
+      "ticker": "TSX: BBD.B",
+      "moeda": "CAD",
+      "ev": 37.28,
+      "ebitda_ltm": 1.85,
+      "ebit_ltm": 1.6,
+      "data": "2026-10-23",
+      "fonte": "stockanalysis.com (dados S&P Global), página de estatísticas, preço de 23/10/2026",
+      "observacao": "Só jatos executivos (Challenger e Global): a mais parecida com a Executiva. Múltiplo alto depois da forte alta da ação. Dado mais antigo que os outros: atualizar.",
+      "usar": true,
+      "conferido": false
+    },
+    {
+      "nome": "Dassault Aviation (Falcon e Rafale)",
+      "ticker": "EPA: AM",
+      "moeda": "EUR",
+      "ev": 13.18,
+      "ebitda_ltm": 0.943,
+      "ebit_ltm": 0.771,
+      "data": "2026-10-20",
+      "fonte": "stockanalysis.com (dados S&P Global), página de estatísticas, preço de 20/10/2026",
+      "observacao": "Executiva (Falcon) + defesa (Rafale), como a Embraer. FORA da mediana por dois motivos: (1) o EV fica distorcido porque o caixa (9,9 bi) inclui adiantamentos de clientes do Rafale; (2) a página do agregador é inconsistente (mostra EV/EBIT de 11,3x, mas 13,18 / 0,771 = 17,1x). Para usar, refaça EV e EBIT a partir do relatório oficial.",
+      "usar": false,
+      "conferido": false
+    }
+  ]
+}
