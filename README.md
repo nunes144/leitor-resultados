@@ -18,30 +18,54 @@ calcula o valor da empresa e mostra o que o preço de mercado está pressupondo,
 
 ## O fluxo
 
+O projeto tem quatro partes, construídas nesta ordem:
+
 ```
-notícias ──► radar (coleta, triagem, agrupamento, leitura com IA) ──► rascunhos de evidência
+PARTE 1  relatórios em PDF ──► IA extrai os números ──► código confere no PDF ──► planilha organizada
+                                                          (acerto medido contra um gabarito)
+PARTE 2  notícias ──► radar (coleta, triagem, agrupamento, leitura com IA) ──► rascunhos de evidência
                                                                           │ (o analista confere na fonte)
-documentos oficiais (Valuation Guide, releases) ──► evidências ──► premissas (pessimista, base, otimista)
-                                                                          │
-                                                   modelo por segmento (receita, EBIT, 2026-2030)
-                                                                          │
-                                                   valuation (DCF do caixa livre, WACC, Eve à parte)
-                                                                          │
-                     sensibilidade · DCF reverso · probabilidade dos cenários · múltiplos
-                                                                          │
-                                                   painel de decisão (e a decisão registrada)
+PARTE 3  documentos oficiais (Valuation Guide, releases) ──► evidências ──► premissas
+                         ──► modelo por segmento (2026-2030) ──► valuation (DCF, WACC, Eve à parte)
+PARTE 4  sensibilidade · DCF reverso · probabilidade dos cenários · múltiplos ──► painel de decisão
 ```
+
+A Parte 1 é a origem do projeto (e do nome). Ela mostrou que a IA extrai bem os números de um release,
+mas só é confiável quando o código confere cada número no documento e o acerto é medido contra um
+gabarito. Daí veio a regra que guia o resto: para o modelo da Embraer, a fonte dos números passou a ser
+a planilha oficial da empresa (Valuation Guide), lida por código; a IA ficou com o que ela faz melhor,
+ler textos (PDFs e notícias), sempre conferida.
 
 ## Como rodar
 
-Pré-requisitos: Python 3, ambiente virtual com `openpyxl`, `google-genai` e `googlenewsdecoder`, e o
+Pré-requisitos: Python 3, ambiente virtual com `openpyxl`, `pdfplumber`, `google-genai` e `googlenewsdecoder`, e o
 Valuation Guide da Embraer em `data/` (não vai para o GitHub).
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-**Valuation e decisão** (não usam IA; rode nesta ordem, com o Excel fechado):
+**Leitor de documentos** (Parte 1; usa IA):
+
+```powershell
+$env:GEMINI_API_KEY = Read-Host "Cole sua chave"
+python src/extrator.py            # a IA extrai os números do release (data/embraer_3t26.pdf)
+python src/validador.py           # confere cada número extraído no texto do PDF
+python src/gerar_planilha.py      # grava a planilha organizada em outputs/
+python src/avaliar.py             # mede o acerto da extração contra o gabarito
+```
+
+As versões `extrator_multi.py` e `gerar_planilha_multi.py` fazem o mesmo para vários períodos
+(3T26, 2T26, 3T25, 9M26, 9M25); o uso está no início de cada script.
+
+**Radar de notícias** (Parte 2; usa IA; a chave fica só na sessão, nunca no código):
+
+```powershell
+$env:GEMINI_API_KEY = Read-Host "Cole sua chave"
+python src/rodar_radar.py         # coleta, triagem, agrupamento, leitura e rascunhos de evidência
+```
+
+**Valuation e decisão** (Partes 3 e 4; não usam IA; rode nesta ordem, com o Excel fechado):
 
 ```powershell
 python src/gerar_modelo.py        # planilha outputs/modelo_embraer.xlsx (dados oficiais + premissas)
@@ -53,18 +77,25 @@ python src/multiplos.py           # Embraer x concorrentes (EV/EBIT, EV/EBITDA)
 python src/painel_decisao.py      # tudo numa página + situação da decisão
 ```
 
-**Radar de notícias** (usa IA; a chave fica só na sessão, nunca no código):
-
-```powershell
-$env:GEMINI_API_KEY = Read-Host "Cole sua chave"
-python src/rodar_radar.py         # coleta, triagem, agrupamento, leitura e rascunhos de evidência
-```
-
 Os relatórios saem em `outputs/` (arquivos `.md`: no VS Code, abra e aperte Ctrl+Shift+V).
 
 ## O que cada parte faz
 
-### Radar de notícias (IA)
+### Parte 1: leitor de documentos (IA)
+
+| Script | O que faz |
+|---|---|
+| `main.py` | Primeiro teste: lê o PDF do release e mostra as linhas com palavras-chave (EBITDA, receita, lucro, carteira). |
+| `teste_gemini.py` | Testa a conexão com a IA (Gemini). |
+| `leitor_pdf.py` | Lê o texto de cada página do PDF e acha as páginas que contêm um termo. |
+| `extrator.py` | Manda à IA as páginas relevantes do release e recebe os números em formato estruturado (JSON). |
+| `validador.py` | Confere se cada número extraído aparece mesmo no texto do PDF. |
+| `gerar_planilha.py` | Organiza a extração numa planilha formatada. |
+| `extrator_multi.py`, `gerar_planilha_multi.py` | O mesmo para vários períodos, numa planilha comparativa. |
+| `avaliar.py` | Compara a extração da IA com o gabarito (`gabarito/`) e mede o acerto, campo por campo. |
+| `procurar_no_pdf.py` | Sem IA: mostra as linhas do PDF com as palavras procuradas, com a página (para o analista conferir). |
+
+### Parte 2: radar de notícias (IA)
 
 | Script | O que faz |
 |---|---|
@@ -74,9 +105,10 @@ Os relatórios saem em `outputs/` (arquivos `.md`: no VS Code, abra e aperte Ctr
 | `ler_eventos.py` | Abre os artigos dos eventos mais relevantes; a IA resume e separa fatos, opiniões e o que conferir; o código confere cada citação no texto original. |
 | `sugerir_evidencias.py` | Transforma os eventos lidos em rascunhos de evidência (`evidencias/rascunhos.json`), à espera do analista. |
 | `rodar_radar.py` | Roda as etapas acima em sequência. |
+| `testar_links.py`, `testar_decodificador.py` | Testes que levaram ao decodificador de links do Google News. |
 | `classificador.py`, `avaliar_classificador.py` | Dizem qual premissa uma notícia afeta e medem o acerto contra o registro de evidências. |
 
-### Dados oficiais e evidências
+### Parte 3: dados oficiais, evidências e valuation
 
 | Script | O que faz |
 |---|---|
@@ -84,22 +116,32 @@ Os relatórios saem em `outputs/` (arquivos `.md`: no VS Code, abra e aperte Ctr
 | `historico_caixa.py` | Caixa livre sem a Eve em 2024 e 2025, linha a linha. |
 | `historico_giro.py` | Carteira de pedidos e capital de giro por trimestre (evidência da premissa mais sensível). |
 | `margens_e_impostos.py` | Margens "limpas" (sem tarifas e créditos pontuais) e impostos pagos em caixa. |
-| `procurar_no_pdf.py`, `extrator_modelo.py`, `campos_modelo.py` | Procuram e conferem números nos releases em PDF. |
-
-### Valuation e decisão
-
-| Script | O que faz |
-|---|---|
 | `gerar_modelo.py` | Monta a planilha: dados oficiais, premissas por cenário e projeção por segmento (2026-2030). |
 | `taxa_desconto.py` | WACC a partir de `dados_mercado.json` (beta do setor realavancado, risco-país, custo da dívida). |
 | `gerar_valuation.py` | Aba Valuation, só com fórmulas: WACC, ponte para o valor por ação (caixa, Eve), DCF por cenário e sensibilidade WACC x crescimento. |
+
+### Parte 4: análise e decisão
+
+| Script | O que faz |
+|---|---|
 | `sensibilidade.py` | Refaz o DCF em Python (confere com a planilha) e troca uma premissa por vez (gráfico tornado). |
 | `dcf_reverso.py` | WACC implícito no preço, valor que cada premissa precisaria ter e fração do caminho até o otimista. |
 | `cenarios.py` | Valor esperado com as probabilidades do analista e probabilidades implícitas no preço. |
 | `multiplos.py` | EV/EBIT e EV/EBITDA da Embraer x Textron, General Dynamics e Bombardier. |
 | `painel_decisao.py` | Junta tudo, mostra a qualidade dos dados e compara os números de hoje com os do dia da decisão. |
 
-### Arquivos que o analista edita
+### Pastas e arquivos
+
+| Pasta | Conteúdo |
+|---|---|
+| `data/` | Documentos oficiais da Embraer: releases em PDF e Valuation Guide (não vão para o GitHub). |
+| `gabarito/` | Respostas corretas para medir a extração da IA (Parte 1). |
+| `exemplos/` | Exemplos usados na Parte 1. |
+| `radar/` | Termos de busca e fontes ignoradas do radar. |
+| `dados_manuais/` | Números que não estão no Valuation Guide (ex.: entregas de 2025), com fonte. |
+| `outputs/` | Tudo o que os scripts geram: planilhas e relatórios (não vai para o GitHub). |
+
+Arquivos que o analista edita:
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -118,7 +160,7 @@ Os relatórios saem em `outputs/` (arquivos `.md`: no VS Code, abra e aperte Ctr
 | DCF (pessimista / base / otimista) | US$ 4,33 / 13,76 / 25,88 |
 | Valor esperado (20% / 60% / 20%) | US$ 14,30 (16% abaixo do preço) |
 | Com metade do risco-país | US$ 16,74 (2% abaixo) |
-| WACC (seu) x WACC implícito no preço | 11,1% x 9,3% |
+| WACC do analista x WACC implícito no preço | 11,1% x 9,3% |
 | EV/EBIT: Embraer x concorrentes x DCF | 13,0x x 16,5x x 10,3x |
 | Premissa que mais pesa | crescimento da carteira de pedidos |
 
