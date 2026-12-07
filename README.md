@@ -49,14 +49,48 @@ Valuation Guide da Embraer em `data/` (não vai para o GitHub).
 
 ```powershell
 $env:GEMINI_API_KEY = Read-Host "Cole sua chave"
-python src/extrator.py            # a IA extrai os números do release (data/embraer_3t26.pdf)
-python src/validador.py           # confere cada número extraído no texto do PDF
+python src/extrator.py            # a IA extrai 4 indicadores do release (data/embraer_3t26.pdf)
+python src/validador.py           # confere cada número no PDF, a coerência e o gabarito
 python src/gerar_planilha.py      # grava a planilha organizada em outputs/
-python src/avaliar.py             # mede o acerto da extração contra o gabarito
 ```
 
-As versões `extrator_multi.py` e `gerar_planilha_multi.py` fazem o mesmo para vários períodos
-(3T26, 2T26, 3T25, 9M26, 9M25); o uso está no início de cada script.
+Para vários períodos (3T26, 2T26, 3T25, 9M26, 9M25) e para testar se a IA responde sempre igual:
+
+```powershell
+python src/extrator_multi.py 3    # roda a extração 3 vezes (o número é opcional; padrão: 1)
+python src/avaliar.py             # mede o acerto da IA e do validador em cada execução
+python src/gerar_planilha_multi.py
+```
+
+**O que a extração devolve e como é conferida.** Para cada indicador (receita líquida, EBITDA ajustado,
+EBIT ajustado e lucro líquido ajustado), a IA devolve o número como está escrito, o número decimal, a
+unidade, a página e a linha inteira da tabela de onde o copiou. O código então confere:
+
+- se a linha citada existe mesmo naquela página do PDF, e se o número está dentro dela;
+- se o número decimal bate com o número escrito (formato brasileiro, como 12.066,9);
+- se a unidade é "milhões" e se a linha fala em "ajustado" (para não trocar o indicador);
+- a coerência entre os campos: margem EBITDA entre 0% e 60%, EBIT menor que o EBITDA, e as margens
+  calculadas aparecem no documento;
+- o acerto contra o gabarito (`gabarito/gabarito_3t26.json`), com tolerância de 0,1%.
+
+O resultado vai para `outputs/validacao_3t26.json` e para a planilha, que mostra, ao lado de cada número,
+a página, o trecho citado e o resultado da validação (exemplo em `exemplos/`).
+
+**Quem vigia o vigia.** O `avaliar.py` não mede só a IA: mede também o validador. Para cada execução do
+`extrator_multi.py` (20 valores: 4 indicadores x 5 períodos), compara cada valor com o gabarito
+(`gabarito/gabarito_multi.json`) e com o resultado das conferências, e classifica:
+
+| Resultado | Significado |
+|---|---|
+| acertou | valor certo e nenhuma conferência reclamou |
+| acertou, mas sinalizado | valor certo, mas o validador reclamou (falso alarme) |
+| errou e foi pego | valor errado, e o validador avisou |
+| **errou e passou** | **valor errado que o validador não pegou: o caso perigoso, que tem de ser zero** |
+| ausente | a IA não trouxe o campo |
+
+Ele acrescenta uma conferência própria das tabelas com vários períodos: como a IA copia a linha inteira
+(5 números, um por coluna), o código confere se o valor escolhido está na coluna do período pedido, e não
+na do lado. O relatório vai para `outputs/avaliacao.json`.
 
 **Radar de notícias** (Parte 2; usa IA; a chave fica só na sessão, nunca no código):
 
@@ -88,11 +122,12 @@ Os relatórios saem em `outputs/` (arquivos `.md`: no VS Code, abra e aperte Ctr
 | `main.py` | Primeiro teste: lê o PDF do release e mostra as linhas com palavras-chave (EBITDA, receita, lucro, carteira). |
 | `teste_gemini.py` | Testa a conexão com a IA (Gemini). |
 | `leitor_pdf.py` | Lê o texto de cada página do PDF e acha as páginas que contêm um termo. |
-| `extrator.py` | Manda à IA as páginas relevantes do release e recebe os números em formato estruturado (JSON). |
-| `validador.py` | Confere se cada número extraído aparece mesmo no texto do PDF. |
-| `gerar_planilha.py` | Organiza a extração numa planilha formatada. |
-| `extrator_multi.py`, `gerar_planilha_multi.py` | O mesmo para vários períodos, numa planilha comparativa. |
-| `avaliar.py` | Compara a extração da IA com o gabarito (`gabarito/`) e mede o acerto, campo por campo. |
+| `extrator.py` | Manda à IA só as páginas relevantes do release e recebe os 4 indicadores em JSON, cada um com página e trecho citado. |
+| `validador.py` | Confere cada número no PDF (trecho, página, valor, unidade, "ajustado"), a coerência entre os campos e o gabarito. |
+| `gerar_planilha.py` | Grava a planilha: indicador, valor, unidade, página, trecho citado e resultado da validação. |
+| `extrator_multi.py` | Extrai os 4 indicadores em 5 períodos (temperatura 0) e pode repetir a extração N vezes, para medir se a IA é consistente. |
+| `avaliar.py` | Mede, em cada execução, o acerto da IA e do validador (acertos, falsos alarmes, erros pegos e erros que passaram) e confere se cada valor veio da coluna certa. |
+| `gerar_planilha_multi.py` | Planilha comparativa dos 5 períodos. |
 | `procurar_no_pdf.py` | Sem IA: mostra as linhas do PDF com as palavras procuradas, com a página (para o analista conferir). |
 
 ### Parte 2: radar de notícias (IA)
@@ -135,8 +170,8 @@ Os relatórios saem em `outputs/` (arquivos `.md`: no VS Code, abra e aperte Ctr
 | Pasta | Conteúdo |
 |---|---|
 | `data/` | Documentos oficiais da Embraer: releases em PDF e Valuation Guide (não vão para o GitHub). |
-| `gabarito/` | Respostas corretas para medir a extração da IA (Parte 1). |
-| `exemplos/` | Exemplos usados na Parte 1. |
+| `gabarito/` | Valores corretos, conferidos à mão, para medir a extração da IA (Parte 1): `gabarito_3t26.json` (um período) e `gabarito_multi.json` (cinco períodos). |
+| `exemplos/` | Exemplo da planilha gerada pela Parte 1 (`embraer_3t26.xlsx`). |
 | `radar/` | Termos de busca e fontes ignoradas do radar. |
 | `dados_manuais/` | Números que não estão no Valuation Guide (ex.: entregas de 2025), com fonte. |
 | `outputs/` | Tudo o que os scripts geram: planilhas e relatórios (não vai para o GitHub). |
