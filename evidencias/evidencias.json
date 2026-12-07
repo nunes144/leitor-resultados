@@ -420,6 +420,34 @@
       "pagina": null,
       "fonte_secundaria": "Motley Fool e Quartr (ago/2026). Localizado pelo assistente; falta a sua conferência.",
       "conferido": false
+    },
+    {
+      "id": "E031",
+      "data": "2026-11-10",
+      "tipo": "fato",
+      "resumo": "A carteira de pedidos firmes total da Embraer foi de US$ 26.312 milhões no 4T24 para US$ 31.642 milhões no 4T25 (+20%) e US$ 35.675 milhões no 3T26 (+13% em nove meses), recorde. Cresceu em todos os trimestres desde o 4T24.",
+      "premissa": "cart_cresc",
+      "efeito": "sobe",
+      "cenario": "base",
+      "por_que_importa": "A carteira vem crescendo forte e sem interrupção, puxada por grandes contratos de Defesa e do E2. Mas esse ritmo (+20% ao ano) depende de pedidos grandes e não se repete para sempre: por isso o base usa 5% ao ano e o otimista 10%.",
+      "fonte_primaria": "Embraer, Valuation Guide 3T26, aba BACKLOG & DELIVERIES (linha 'Total Backlog')",
+      "pagina": null,
+      "fonte_secundaria": "Lido pelo código (src/historico_giro.py). Para conferir: abra a aba no Valuation Guide.",
+      "conferido": false
+    },
+    {
+      "id": "E032",
+      "data": "2026-11-10",
+      "tipo": "fato",
+      "resumo": "Do 4T24 ao 3T26, a carteira subiu US$ 9.363 milhões; os adiantamentos de clientes (contract liabilities) subiram US$ 907 milhões (9,7% do aumento) e o capital de giro sem Eve trouxe US$ 570 milhões (6,1% do aumento). Nos 9M26 o giro trouxe US$ 423 milhões; nos 9M25, consumiu US$ 498 milhões.",
+      "premissa": "giro_cart",
+      "efeito": "misto",
+      "cenario": "todos",
+      "por_que_importa": "Mostra como a carteira vira caixa: de cada US$ 100 a mais de pedidos, cerca de US$ 10 entram como adiantamento, mas cerca de US$ 4 ficam presos em estoques e outros itens; sobram cerca de US$ 6. O coeficiente foi medido em sete trimestres e oscila muito de um trimestre para outro (sazonalidade das entregas).",
+      "fonte_primaria": "Embraer, Valuation Guide 3T26, abas WORKING CAPITAL (bloco 'Embraer stand alone') e BACKLOG & DELIVERIES",
+      "pagina": null,
+      "fonte_secundaria": "Calculado pelo código (src/historico_giro.py). Para conferir: abra as abas no Valuation Guide.",
+      "conferido": false
     }
   ]
 }
