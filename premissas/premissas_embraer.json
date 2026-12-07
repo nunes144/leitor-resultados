@@ -206,6 +206,66 @@
           "justificativa": "2025: (888,8 - 656,8) / 7.577,5 = 3,1%."
         }
       ]
+    },
+    {
+      "nome": "Caixa (valuation)",
+      "itens": [
+        {
+          "chave": "inv",
+          "rotulo": "Investimento sem Eve (imobilizado + intangível) sobre a receita",
+          "unidade": "%",
+          "formato": "percentual",
+          "2026": 0.04,
+          "pessimista": 0.05,
+          "base": 0.045,
+          "otimista": 0.04,
+          "justificativa": "Valuation Guide (historico_caixa.py): 5,4% em 2024 e 3,7% em 2025; média perto de 4,5%. Pessimista: crescer exige investir mais. Otimista: nível de 2025."
+        },
+        {
+          "chave": "imp",
+          "rotulo": "Impostos pagos sobre o EBIT ajustado",
+          "unidade": "%",
+          "formato": "percentual",
+          "2026": 0.13,
+          "pessimista": 0.25,
+          "base": 0.18,
+          "otimista": 0.13,
+          "justificativa": "Valuation Guide: 14,3% em 2024 e 11,2% em 2025, bem abaixo da alíquota de 34%. Motivo a conferir (créditos fiscais?). Base: alta moderada; pessimista: alta forte; otimista: nível atual."
+        },
+        {
+          "chave": "giro",
+          "rotulo": "Capital de giro: entrada (+) ou saída (-) de caixa sobre a receita",
+          "unidade": "%",
+          "formato": "percentual",
+          "2026": 0.02,
+          "pessimista": -0.01,
+          "base": 0.01,
+          "otimista": 0.025,
+          "justificativa": "Valuation Guide: +6,0% em 2024 e +2,3% em 2025 (adiantamentos de clientes). Depende de a carteira de pedidos continuar crescendo; no pessimista ela para e o giro consome caixa."
+        },
+        {
+          "chave": "outros_caixa",
+          "rotulo": "Outros itens de caixa não separados (por ano)",
+          "unidade": "US$ mi",
+          "formato": "dinheiro",
+          "2026": -35,
+          "pessimista": -35,
+          "base": -35,
+          "otimista": -35,
+          "justificativa": "Diferença entre o caixa livre oficial sem Eve e a soma das linhas separáveis: -11,5 em 2024 e -60,1 em 2025 (média perto de -35)."
+        },
+        {
+          "chave": "g",
+          "rotulo": "Crescimento do caixa depois de 2030 (perpetuidade)",
+          "unidade": "% a.a.",
+          "formato": "percentual",
+          "2026": null,
+          "pessimista": 0.02,
+          "base": 0.025,
+          "otimista": 0.03,
+          "justificativa": "Crescimento nominal em dólar para sempre: perto da inflação de longo prazo nos EUA (meta de 2% do Fed) mais um crescimento real pequeno. Precisa ser bem menor que a taxa de desconto."
+        }
+      ]
     }
   ]
 }
