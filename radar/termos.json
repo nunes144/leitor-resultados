@@ -1,0 +1,17 @@
+{
+  "_leia_me": "Buscas do radar de notícias. Cada busca tem o termo e o idioma (pt ou en). 'dias' limita às notícias mais recentes. 'fontes_ignoradas': notícias dessas fontes são descartadas antes da IA (basta um pedaço do nome). Acrescente ou remova termos e fontes à vontade.",
+  "dias": 14,
+  "buscas": [
+    {"termo": "Embraer", "idioma": "pt"},
+    {"termo": "Embraer tarifa", "idioma": "pt"},
+    {"termo": "KC-390", "idioma": "pt"},
+    {"termo": "Embraer aviação executiva", "idioma": "pt"},
+    {"termo": "Embraer E2", "idioma": "pt"},
+    {"termo": "Embraer", "idioma": "en"},
+    {"termo": "C-390 Millennium", "idioma": "en"},
+    {"termo": "Embraer E2 order", "idioma": "en"},
+    {"termo": "Embraer Phenom Praetor", "idioma": "en"},
+    {"termo": "Embraer tariff", "idioma": "en"}
+  ],
+  "fontes_ignoradas": ["Flightradar24", "FlightAware", "Planespotters", "JetPhotos", "Airfleets"]
+}

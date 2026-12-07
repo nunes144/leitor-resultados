@@ -1,0 +1,19 @@
+{
+  "_leia_me": "Contexto do analista para a triagem de notícias: do que cada premissa depende, na visão do analista. É conhecimento geral, não lista de notícias. Edite à vontade: a triagem passa a pensar como você. Chaves que começam com _ são ignoradas.",
+  "com_ent26": "Número de jatos comerciais entregues SÓ no ano de 2026. Fatos sobre entregas de 2027 em diante vão em com_cresc.",
+  "com_cresc": "Crescimento anual das entregas comerciais de 2027 a 2030. Depende de pedidos novos, cancelamentos ou reduções de pedidos, capacidade de produção e fornecimento de motores.",
+  "com_reaj": "Receita média por jato comercial entregue. Depende do preço dos contratos (novos x antigos) e do mix entre modelos (E175 x E2).",
+  "com_mg": "Margem da Aviação Comercial. Pressionada por contratos antigos vendidos com desconto, custos de produção e mix de clientes. Compensações de fornecedores e outros efeitos pontuais melhoram trimestres isolados, mas não a margem projetada. Contratos novos com preço melhor tendem a elevar a margem com o tempo.",
+  "exe_ent26": "Número de jatos executivos entregues SÓ no ano de 2026. Fatos sobre entregas de 2027 em diante vão em exe_cresc.",
+  "exe_cresc": "Crescimento anual das entregas de jatos executivos de 2027 a 2030. Depende da demanda do mercado de jatos executivos, da carteira e da capacidade de produção.",
+  "exe_reaj": "Receita média por jato executivo entregue. Depende de preço e do mix entre jatos leves (Phenom) e médios (Praetor).",
+  "exe_mg": "Margem da Aviação Executiva. Muito sensível às tarifas de importação dos EUA, que recaem principalmente sobre os jatos executivos (a América do Norte é o maior mercado). Também depende de preço, mix e nivelamento da produção. Efeitos pontuais distorcem trimestres isolados.",
+  "def_cresc": "Crescimento da receita de Defesa. Depende de novos contratos, do tamanho da carteira e do ritmo de produção.",
+  "def_mg": "Margem da Defesa. Depende da escala de produção do KC-390 (mais aviões diluem os custos fixos) e do mix de clientes (exportação x Força Aérea Brasileira, cujos contratos são em reais e têm ajustes anuais). A receita é reconhecida por porcentagem de conclusão, por isso a margem oscila muito por trimestre e pode ter benefícios pontuais.",
+  "ser_cresc": "Crescimento da receita de Serviços. Depende do tamanho da frota em operação, de novos contratos de manutenção e de capacidade (oficinas, linhas de motores).",
+  "ser_mg": "Margem de Serviços. Depende de escala (alavancagem operacional) e, em menor grau, de tarifas dos EUA.",
+  "out_cresc": "Receita de negócios pequenos (aviação agrícola, cibersegurança, equipamentos eletrônicos).",
+  "out_ebit": "Resultado (EBIT) dos negócios pequenos; costuma ser prejuízo.",
+  "nao_alocado": "Custos corporativos que não pertencem a nenhum negócio.",
+  "da": "Depreciação e amortização sobre a receita."
+}
